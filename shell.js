@@ -63,7 +63,7 @@
     if (showPrompt) {
       const echo = document.createElement('div');
       echo.className = 'cmd-echo';
-      echo.innerHTML = `${renderPromptHtml(cwd)} <span class="c-bright">${escapeHtml(cmdText)}</span>`;
+      echo.innerHTML = `<span class="prompt-label">${renderPromptHtml(cwd)}</span><span class="c-bright">${escapeHtml(cmdText)}</span>`;
       entry.appendChild(echo);
     }
 
@@ -78,8 +78,11 @@
     scrollToBottom();
   }
 
-  function cmdButton(cmd, label = cmd) {
-    return `<button type="button" class="inline-cmd" data-run="${escapeHtml(cmd)}">${escapeHtml(label)}</button>`;
+  function cmdButton(cmd, label = cmd, extraClass = '') {
+    const inner = extraClass
+      ? `<span class="${escapeHtml(extraClass)}">${escapeHtml(label)}</span>`
+      : escapeHtml(label);
+    return `<button type="button" class="inline-cmd" data-run="${escapeHtml(cmd)}">${inner}</button>`;
   }
 
   function makeBar(percent, width = 18) {
@@ -357,25 +360,23 @@
 
         if (targetDir === '~') {
           return [
-            cmdButton('cd projects', '<span class="c-dir">projects/</span>'),
-            cmdButton('cd logs', '<span class="c-dir">logs/</span>'),
+            cmdButton('cd projects', 'projects/', 'c-dir'),
+            cmdButton('cd logs', 'logs/', 'c-dir'),
             cmdButton('cat README.md', 'README.md'),
-            cmdButton('cat skills.conf', '<span class="c-cyan">skills.conf</span>'),
-            cmdButton('cat contact.txt', '<span class="c-cyan">contact.txt</span>'),
-          ]
-            .map((item) => item)
-            .join('   ');
+            cmdButton('cat skills.conf', 'skills.conf', 'c-cyan'),
+            cmdButton('cat contact.txt', 'contact.txt', 'c-cyan'),
+          ].join('   ');
         }
 
         if (targetDir === '~/projects') {
           return DATA.projects
-            .map((p) => cmdButton(`cat projects/${p.slug}`, `<span class="c-exec">${escapeHtml(p.slug)}</span>`))
+            .map((p) => cmdButton(`cat projects/${p.slug}`, p.slug, 'c-exec'))
             .join('   ');
         }
 
         if (targetDir === '~/logs') {
           return DATA.logs
-            .map((l) => cmdButton(`cat logs/${l.slug}`, `<span class="c-yellow">${escapeHtml(l.slug)}</span>`))
+            .map((l) => cmdButton(`cat logs/${l.slug}`, l.slug, 'c-yellow'))
             .join('\n');
         }
         return '';
