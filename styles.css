@@ -1,0 +1,476 @@
+/* =========================================================
+   Temas & Variáveis CSS (Fósforo Verde, Âmbar e Linux ANSI)
+   ========================================================= */
+:root,
+[data-theme="green"] {
+  --bg-outer: #050805;
+  --bg-terminal: #09100a;
+  --bg-header: #0e1810;
+  --bg-chip: #122115;
+  --border-color: #1f3b24;
+
+  --text-main: #a8f5b8;
+  --text-bright: #4af626;
+  --text-dim: #537a5b;
+  --glow-color: rgba(74, 246, 38, 0.25);
+
+  --ansi-user: #4af626;
+  --ansi-host: #38bdf8;
+  --ansi-path: #facc15;
+  --ansi-dir: #38bdf8;
+  --ansi-exec: #4af626;
+  --ansi-cyan: #22d3ee;
+  --ansi-yellow: #facc15;
+  --ansi-magenta: #e879f9;
+  --ansi-red: #f87171;
+  --ansi-orange: #fb923c;
+}
+
+[data-theme="amber"] {
+  --bg-outer: #090602;
+  --bg-terminal: #120c04;
+  --bg-header: #1c1306;
+  --bg-chip: #261a08;
+  --border-color: #473010;
+
+  --text-main: #ffd584;
+  --text-bright: #ffb000;
+  --text-dim: #8a6428;
+  --glow-color: rgba(255, 176, 0, 0.25);
+
+  --ansi-user: #ffb000;
+  --ansi-host: #fb923c;
+  --ansi-path: #fde047;
+  --ansi-dir: #38bdf8;
+  --ansi-exec: #4ade80;
+  --ansi-cyan: #67e8f9;
+  --ansi-yellow: #fde047;
+  --ansi-magenta: #f472b6;
+  --ansi-red: #f87171;
+  --ansi-orange: #fb923c;
+}
+
+[data-theme="linux"] {
+  --bg-outer: #0c0e14;
+  --bg-terminal: #11141d;
+  --bg-header: #181c28;
+  --bg-chip: #202636;
+  --border-color: #2d354b;
+
+  --text-main: #d8dee9;
+  --text-bright: #50fa7b;
+  --text-dim: #6272a4;
+  --glow-color: rgba(80, 250, 123, 0.14);
+
+  --ansi-user: #50fa7b;
+  --ansi-host: #8be9fd;
+  --ansi-path: #f1fa8c;
+  --ansi-dir: #8be9fd;
+  --ansi-exec: #50fa7b;
+  --ansi-cyan: #8be9fd;
+  --ansi-yellow: #f1fa8c;
+  --ansi-magenta: #ff79c6;
+  --ansi-red: #ff5555;
+  --ansi-orange: #ffb86c;
+}
+
+/* =========================================================
+   Reset & Base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-outer);
+  color: var(--text-main);
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   Efeito CRT (Scanlines + Vinheta sutil)
+   ========================================================= */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+[data-crt="on"] .crt-overlay {
+  opacity: 1;
+  background:
+    linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.24) 50%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 65%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+  background-size: 100% 3px, 100% 100%;
+}
+
+[data-crt="on"] .terminal-body {
+  text-shadow: 0 0 6px var(--glow-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-crt="on"] .crt-overlay {
+    background: radial-gradient(ellipse at center, transparent 70%, rgba(0, 0, 0, 0.35) 100%);
+  }
+}
+
+/* =========================================================
+   Container Principal do Terminal
+   ========================================================= */
+.terminal-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 1120px;
+  margin: 0 auto;
+  background-color: var(--bg-terminal);
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
+}
+
+/* Barra de Título */
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 1rem;
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  user-select: none;
+  gap: 0.75rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-red { background: #ef4444; }
+.dot-yellow { background: #eab308; }
+.dot-green { background: #22c55e; }
+
+.terminal-title {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.ctrl-btn {
+  background: var(--bg-chip);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.2rem 0.55rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.ctrl-btn:hover {
+  border-color: var(--text-bright);
+  color: var(--text-bright);
+}
+
+/* Barra de Atalhos Rápidos */
+.quick-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  background-color: var(--bg-terminal);
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.nav-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-right: 0.25rem;
+}
+
+.nav-cmd {
+  background: var(--bg-chip);
+  color: var(--ansi-cyan);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 0.15rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.nav-cmd:hover {
+  border-color: var(--ansi-cyan);
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+.nav-cmd:active {
+  transform: translateY(1px);
+}
+
+/* =========================================================
+   Área de Saída & Prompt
+   ========================================================= */
+.terminal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem 2rem;
+  cursor: text;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.terminal-body::-webkit-scrollbar {
+  width: 8px;
+}
+.terminal-body::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.cmd-entry {
+  margin-bottom: 0.9rem;
+}
+
+.cmd-echo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.cmd-output {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Prompt Interativo */
+.prompt-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.prompt-label {
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 120px;
+}
+
+#cmd-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-bright);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  caret-color: var(--text-bright);
+}
+
+.autocomplete-hint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  color: var(--text-dim);
+  opacity: 0.55;
+  white-space: pre;
+}
+
+/* =========================================================
+   Cores ANSI & Elementos de Saída
+   ========================================================= */
+.c-user { color: var(--ansi-user); font-weight: 700; }
+.c-host { color: var(--ansi-host); font-weight: 700; }
+.c-path { color: var(--ansi-path); font-weight: 700; }
+.c-dir  { color: var(--ansi-dir); font-weight: 700; }
+.c-exec { color: var(--ansi-exec); font-weight: 600; }
+.c-cyan { color: var(--ansi-cyan); }
+.c-yellow { color: var(--ansi-yellow); }
+.c-magenta { color: var(--ansi-magenta); }
+.c-red { color: var(--ansi-red); }
+.c-orange { color: var(--ansi-orange); }
+.c-bright { color: var(--text-bright); font-weight: 700; }
+.c-dim { color: var(--text-dim); }
+
+.ascii-art {
+  color: var(--text-bright);
+  line-height: 1.2;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+.neofetch-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1.75rem;
+  align-items: start;
+  margin: 0.4rem 0;
+}
+
+.section-box {
+  border-left: 2px solid var(--border-color);
+  padding-left: 0.9rem;
+  margin: 0.4rem 0;
+}
+
+.card-item {
+  margin-bottom: 0.85rem;
+  padding: 0.55rem 0.8rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  margin-right: 0.3rem;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  color: var(--ansi-cyan);
+  background: var(--bg-chip);
+}
+
+.term-link {
+  color: var(--ansi-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.term-link:hover {
+  color: var(--ansi-yellow);
+}
+
+.inline-cmd {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--ansi-yellow);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.inline-cmd:hover {
+  color: var(--text-bright);
+}
+
+.skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0;
+}
+
+.skill-name {
+  min-width: 190px;
+  color: var(--ansi-cyan);
+}
+
+.skill-bar {
+  color: var(--text-bright);
+  letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   Rodapé estilo tmux
+   ========================================================= */
+.terminal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 1rem;
+  background-color: var(--ansi-user);
+  color: #050805;
+  font-size: 0.78rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+.status-center {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   Responsividade
+   ========================================================= */
+@media (max-width: 680px) {
+  html, body {
+    font-size: 13px;
+  }
+
+  .terminal-body {
+    padding: 0.75rem 0.85rem 1.5rem;
+  }
+
+  .neofetch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-center {
+    display: none;
+  }
+}

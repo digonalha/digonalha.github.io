@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="green" data-crt="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Página pessoal de digonalha em estilo terminal Linux" />
+  <title>digonalha@github:~$</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div class="terminal-wrapper">
+    <!-- Barra superior estilo terminal / tmux -->
+    <header class="terminal-header">
+      <div class="header-left">
+        <span class="dot dot-red" aria-hidden="true"></span>
+        <span class="dot dot-yellow" aria-hidden="true"></span>
+        <span class="dot dot-green" aria-hidden="true"></span>
+        <span class="terminal-title" id="terminal-title">digonalha@github: ~ (bash)</span>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="ctrl-btn" id="btn-theme" title="Alternar tema de cor">
+          tema: <span id="theme-label">green</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-crt" title="Alternar efeito CRT">
+          crt: <span id="crt-label">on</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de atalhos clicáveis (ótimo para mobile e navegação rápida) -->
+    <nav class="quick-nav" aria-label="Comandos rápidos">
+      <span class="nav-label">atalhos:</span>
+      <button type="button" class="nav-cmd" data-cmd="help">help</button>
+      <button type="button" class="nav-cmd" data-cmd="whoami">whoami</button>
+      <button type="button" class="nav-cmd" data-cmd="projects">projects</button>
+      <button type="button" class="nav-cmd" data-cmd="skills">skills</button>
+      <button type="button" class="nav-cmd" data-cmd="logs">logs</button>
+      <button type="button" class="nav-cmd" data-cmd="contact">contact</button>
+      <button type="button" class="nav-cmd" data-cmd="clear">clear</button>
+    </nav>
+
+    <!-- Área principal do terminal -->
+    <main class="terminal-body" id="terminal-body" tabindex="0">
+      <div id="output" aria-live="polite"></div>
+
+      <form class="prompt-line" id="prompt-form" autocomplete="off">
+        <label for="cmd-input" class="prompt-label" id="prompt-label"></label>
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="cmd-input"
+            name="command"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-label="Digite um comando"
+            autofocus
+          />
+          <span class="autocomplete-hint" id="autocomplete-hint" aria-hidden="true"></span>
+        </div>
+      </form>
+    </main>
+
+    <!-- Rodapé estilo tmux status bar -->
+    <footer class="terminal-footer">
+      <span class="status-left">[0:bash*]</span>
+      <span class="status-center">Tab: completar · ↑↓: histórico · Ctrl+L: limpar</span>
+      <span class="status-right" id="clock">00:00:00</span>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="shell.js"></script>
+</body>
+</html>
