@@ -16,7 +16,6 @@ window.SITE_DATA = {
     '         |___/                           ',
   ].join('\n'),
 
-  // ABOUT
   bio: [
     'E aí! Sou o Rodrigo (digonalha), Senior SWE focado em .NET (C#).',
     'Também curto Python, Go, automação, bots e ferramentas de terminal.',
@@ -25,7 +24,6 @@ window.SITE_DATA = {
     'minha stack, anotações e formas de contato.',
   ].join('\n'),
 
-  // PROJECTS
   projects: [
     {
       slug: 'TheBestFileUploader',
@@ -92,7 +90,6 @@ window.SITE_DATA = {
     },
   ],
 
-  // STACK
   skills: [
     { category: 'Linguagens', items: [
       { name: 'C# / .NET', level: 95 },
@@ -115,7 +112,6 @@ window.SITE_DATA = {
     ]},
   ],
 
-  // NEWS
   logs: [
     {
       slug: '2026-11-30-bem-vindo.md',
@@ -136,7 +132,6 @@ window.SITE_DATA = {
     },
   ],
 
-  // CONTACT
   contact: {
     email: 'digonalha@gmail.com',
     github: 'https://github.com/digonalha',

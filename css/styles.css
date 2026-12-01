@@ -1,6 +1,3 @@
-/* =========================================================
-   Temas & Variáveis CSS (Fósforo Verde, Âmbar e Linux ANSI)
-   ========================================================= */
 :root,
 [data-theme="green"] {
   --bg-outer: #050805;
@@ -74,9 +71,6 @@
   --ansi-orange: #ffb86c;
 }
 
-/* =========================================================
-   Reset & Base
-   ========================================================= */
 *,
 *::before,
 *::after {
@@ -97,9 +91,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* =========================================================
-   Efeito CRT (Scanlines + Vinheta sutil)
-   ========================================================= */
 .crt-overlay {
   pointer-events: none;
   position: fixed;
@@ -134,9 +125,6 @@ body {
   }
 }
 
-/* =========================================================
-   Container Principal do Terminal
-   ========================================================= */
 .terminal-wrapper {
   display: flex;
   flex-direction: column;
@@ -150,7 +138,6 @@ body {
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
 }
 
-/* Barra de Título */
 .terminal-header {
   display: flex;
   align-items: center;
@@ -212,7 +199,6 @@ body {
   color: var(--text-bright);
 }
 
-/* Barra de Atalhos Rápidos */
 .quick-nav {
   display: flex;
   align-items: center;
@@ -250,9 +236,6 @@ body {
   transform: translateY(1px);
 }
 
-/* =========================================================
-   Área de Saída & Prompt
-   ========================================================= */
 .terminal-body {
   flex: 1;
   overflow-y: auto;
@@ -287,7 +270,6 @@ body {
   word-break: break-word;
 }
 
-/* Prompt Interativo */
 .prompt-line {
   display: flex;
   align-items: center;
@@ -331,9 +313,6 @@ body {
   white-space: pre;
 }
 
-/* =========================================================
-   Cores ANSI & Elementos de Saída
-   ========================================================= */
 .c-user { color: var(--ansi-user); font-weight: 700; }
 .c-host { color: var(--ansi-host); font-weight: 700; }
 .c-path { color: var(--ansi-path); font-weight: 700; }
@@ -434,9 +413,6 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* =========================================================
-   Rodapé estilo tmux
-   ========================================================= */
 .terminal-footer {
   display: flex;
   justify-content: space-between;
@@ -454,9 +430,6 @@ body {
   opacity: 0.85;
 }
 
-/* =========================================================
-   Responsividade
-   ========================================================= */
 @media (max-width: 680px) {
   html, body {
     font-size: 13px;
