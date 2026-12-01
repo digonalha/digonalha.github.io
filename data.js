@@ -1,11 +1,11 @@
 window.SITE_DATA = {
   user: 'digonalha',
   host: 'github',
-  title: 'Senior SWE (dotnet)',
+  title: 'Senior SWE',
   location: 'RJ, Brasil',
   shell: 'bash 5.2',
-  os: 'Linux',
-  editor: 'Neovim / VS Code',
+  os: 'Ubuntu 26.04 LTS',
+  editor: 'VS Code',
 
   asciiArt: [
     '     _ _                   _ _           ',
@@ -126,8 +126,7 @@ window.SITE_DATA = {
         '# Subindo meu GitHub Page com cara de shell Linux',
         '',
         'Queria uma página pessoal leve, sem dependências pesadas de build,',
-        'que rodasse direto no GitHub Pages e tivesse a cara do meu ambiente',
-        'favorito: um terminal Linux colorido com um toque CRT retrô.',
+        'que rodasse direto no GitHub Pages e tivesse uma cara de terminal Linux interativo.',
         '',
         'Principais escolhas:',
         '  - Zero frameworks: apenas HTML, CSS e JavaScript puro.',
@@ -135,24 +134,9 @@ window.SITE_DATA = {
         '  - Fácil de atualizar editando apenas o arquivo `data.js`.',
       ].join('\n'),
     },
-    {
-      slug: '2026-11-15-atalhos-terminal.md',
-      date: '2026-11-15',
-      title: 'Meus atalhos favoritos de terminal no dia a dia',
-      summary: 'Pequenos hábitos no bash e tmux que economizam horas.',
-      content: [
-        '# Meus atalhos favoritos de terminal',
-        '',
-        'Alguns atalhos que uso o tempo todo:',
-        '  - Ctrl + R : busca reversa no histórico de comandos',
-        '  - Ctrl + L : limpa a tela rapidamente',
-        '  - Ctrl + A / E : vai para o início / fim da linha',
-        '  - !! : repete o último comando (ex: sudo !!)',
-      ].join('\n'),
-    },
   ],
 
-  // Seção 5: Contato & Redes Sociais (comando `contact` ou `cat contact.txt`)
+  // CONTACT
   contact: {
     email: 'digonalha@gmail.com',
     github: 'https://github.com/digonalha',
