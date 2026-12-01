@@ -76,8 +76,9 @@ window.Shell.Renderer = (function () {
       return `<div class="section-box">${blocks}</div>`;
     }
 
-    function renderLogs() {
-      const items = data.logs
+    function renderLogs(limit = null) {
+      const list = limit ? data.logs.slice(0, limit) : data.logs;
+      const items = list
         .map(
           (log) =>
             `<div class="card-item">` +
@@ -88,10 +89,16 @@ window.Shell.Renderer = (function () {
         )
         .join('');
 
-      return (
-        `<div class="c-cyan">~/logs (clique em um título ou use ` +
-        `<span class="c-yellow">cat logs/&lt;arquivo&gt;</span>):</div>\n${items}`
-      );
+      const header = limit
+        ? `<div class="c-cyan">~/logs (últimas ${list.length} notas):</div>`
+        : `<div class="c-cyan">~/logs (clique em um título ou use <span class="c-yellow">cat logs/&lt;arquivo&gt;</span>):</div>`;
+
+      const more =
+        limit && data.logs.length > limit
+          ? `\n<div class="c-dim">... e mais ${data.logs.length - limit}. Veja tudo em ${cmdButton('logs')}.</div>`
+          : '';
+
+      return `${header}\n${items}${more}`;
     }
 
     function renderContact() {

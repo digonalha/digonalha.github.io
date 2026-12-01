@@ -277,10 +277,11 @@
     updatePrompt();
     const welcome =
       `<div class="c-dim">Linux ${escapeHtml(DATA.host)} 6.8.0-crt · última sessão: ${escapeHtml(new Date().toLocaleDateString('pt-BR'))}</div>\n` +
-      renderer.renderNeofetch(state, true) +
-      `\n<div class="c-dim">Dica: digite ${cmdButton('help')} para ver todos os comandos ou clique nos atalhos acima.</div>`;
+      renderer.renderNeofetch(state, true);
 
     appendOutput('', welcome, false);
+    appendOutput('ls -lt ~/logs | head -n 5', renderer.renderLogs(5), true);
+    appendOutput('', `<div class="c-dim">Dica: digite ${cmdButton('help')} para ver todos os comandos ou clique nos atalhos acima.</div>`, false);
     inputEl.focus();
   }
 
