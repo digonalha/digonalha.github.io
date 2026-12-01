@@ -229,12 +229,19 @@
 
   inputEl.addEventListener('input', updateAutocompleteHint);
 
+  function runFromClick(cmd) {
+    clearOutput();
+    executeCommand(cmd);
+    if (cmd.startsWith('cd ')) {
+      executeCommand('ls');
+    }
+    inputEl.focus();
+  }
+
   terminalBodyEl.addEventListener('click', (e) => {
     const targetCmd = e.target.closest('[data-run]');
     if (targetCmd) {
-      const cmd = targetCmd.getAttribute('data-run');
-      executeCommand(cmd);
-      inputEl.focus();
+      runFromClick(targetCmd.getAttribute('data-run'));
       return;
     }
 
@@ -245,9 +252,7 @@
 
   document.querySelectorAll('.nav-cmd').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cmd = btn.getAttribute('data-cmd');
-      executeCommand(cmd);
-      inputEl.focus();
+      runFromClick(btn.getAttribute('data-cmd'));
     });
   });
 
